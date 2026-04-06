@@ -11,7 +11,6 @@ abstract class Product{
         this.name = name;
         this.price = price;
     }
-
     public String getName(){
         return name;
     }
@@ -44,10 +43,10 @@ class Coffee extends Product{
 
     public void showDetail(){
         System.out.println("DETAIL INFORMATION ABOUT THE COFFEE");
-        System.out.printf("Name = %s", name );
-        System.out.printf("Type = %s", type);
-        System.out.printf("Cafein = %i", cafein);
-        System.out.printf("Price = %d", getPrice());
+        System.out.printf("Name = %s\n", name );
+        System.out.printf("Type = %s\n", type);
+        System.out.printf("Cafein = %d\n", cafein);
+        System.out.printf("Price = %.2f\n", getPrice());
     }
 
 }
@@ -64,10 +63,10 @@ class Food extends Product{
 
     public void showDetail(){
         System.out.println("DETAIL INFORMATION ABOUT THE COFFEE");
-        System.out.printf("Name = %s", name );
-        System.out.printf("Type = %b", isHot);
-        System.out.printf("Cafein = %d", calorie);
-        System.out.printf("Price = %d", getPrice());
+        System.out.printf("Name = %s\n", name );
+        System.out.printf("Type = %b\n", isHot);
+        System.out.printf("Cafein = %d\n", calorie);
+        System.out.printf("Price = %.2f\n", getPrice());
     }
 
     
@@ -92,6 +91,25 @@ public class Main {
 
             switch (homeInput) {
                 case 1:
+                    System.out.print("\n masukan jumlah kopi yang akan dimasukan : ");
+                    int inputCoffee = scanInput.nextInt();
+                    scanInput.nextLine();
+                    for (int i = 0; i < inputCoffee; i++){
+                        System.out.printf("\n\n%d DATA COFFE 1 ", (i + 1));
+                        System.out.print("\nNama coffee = ");
+                        String nameCoffe = scanInput.nextLine();
+                        System.out.print("\nHarga coffee = ");
+                        double price = scanInput.nextDouble();
+                        scanInput.nextLine();
+                        System.out.print("\nType coffee = ");
+                        String coffeeType = scanInput.nextLine();
+                        System.out.print("\nCafein levels = ");
+                        int cafeinLevel = scanInput.nextInt();
+                        scanInput.nextLine();
+                        product.add(new Coffee(nameCoffe, price, coffeeType, cafeinLevel) );
+
+
+                    }
                     
                     break;
 
@@ -100,6 +118,10 @@ public class Main {
                     break;
 
                 case 3:
+                    for (Product p :product){
+                        p.showDetail();
+                        System.out.println("___________________");
+                    }
 
                     break;
 
@@ -115,6 +137,7 @@ public class Main {
 
 
         }
+        scanInput.close();
 
     }
     
