@@ -153,7 +153,7 @@ class Minimarket {
 
     public void simpanTransaksi(Transaksi t) {
         riwayatTransaksi.add(t);
-    }
+    }111111111111111111111111
 
     public void tampilkanRiwayat() {
         if (riwayatTransaksi.isEmpty()) {
