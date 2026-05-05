@@ -2,6 +2,7 @@ package UTS;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 abstract class Menu{
     private int id;
@@ -124,13 +125,6 @@ class Transaksi{
     public String getIdTransaksi(){
         return idTransaksi;
     }
-
-
-
-
-
-
-
 }
 
 class Restoran{
@@ -140,8 +134,6 @@ class Restoran{
     public Restoran(){
         katalogMenu = new ArrayList<>();
         transaksi = new ArrayList<>();
-
-
      // data awal
         katalogMenu.add(new Makanan(202, "Martabak", 2000, 20000, "makanan berat", "ayam" ));
         katalogMenu.add(new Minuman(203, "bear", 200, 100000, 20, "strobery"));
@@ -164,14 +156,80 @@ class Restoran{
         }
     }
 
-    
+    public void simpanTransaksi(Transaksi t){
+        transaksi.add(t);
+    }
 
-    
-
-
+    public void tampilkanRiwayat(){
+        if (transaksi.isEmpty()){
+            System.out.println("tidak ada transaksi yang pernah terjadi");
+            return;
+        }
+        System.out.println("==== RIWAYAT TRANSAKSI ====");
+        for (Transaksi t : transaksi){
+            System.out.printf("\n ID = %s   |total = Rp %d      |", t.getIdTransaksi(), t.getTotalHarga());
+        }
+    }
 }
 
+public class Main {
+    public static void main(String[] args){
+        Scanner input = new Scanner(System.in);
+        Restoran restoran = new Restoran();
+        boolean jalan = true;
 
+
+
+        while (jalan) {
+            System.out.println("\n=== APLIKASI RESTORAN UTS OOP ===");
+            System.out.println("1. Tambah Menu");
+            System.out.println("2. Tampilkan Menu");
+            System.out.println("3. Beli");
+            System.out.println("4. Tampilkan Transaksi");
+            System.out.println("5. Keluar");
+            System.out.print("Pilih menu: ");
+        }
+
+        int pilihan = input.nextInt();
+        input.nextLine();
+
+        switch (pilihan) {
+            case 1:
+                System.out.println("mau input makanan atau minuman (makanan/minuman) = ");
+                String inputMenu = input.nextLine();
+
+                System.out.println("id makanan = ");
+                int id_menu = input.nextInt();
+                input.nextLine();
+                System.out.println("nama makanan = ");
+                String nama = input.nextLine();
+                System.out.println("calory makanan = ");
+                int calory = input.nextInt();
+                input.nextLine();
+                System.out.println("harga makanan = ");
+                double harga = input.nextDouble();
+                input.nextLine()
+
+                if (inputMenu == "minuman"){
+                    System.out.println("")
+                }else if (inputMenu == "makanan"){
+                    System.out.println(" type makanan =  ");
+                    String typeMakanan = input.nextLine();
+                    
+                }
+
+
+            case 2:
+                restoran.tampilkanMenu();
+                break;
+            case 3:
+                restoran.
+            default:
+                break;
+        }
+    }
+    
+}
 
 
 
